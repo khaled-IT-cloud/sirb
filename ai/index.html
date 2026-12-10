@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سِرب AI · SIRB AI | موظف مبيعات ذكي على إنستغرام</title>
+<meta name="description" content="اربط حساب إنستغرام التجاري بـ سِرب AI — يرد على زبائنك 24/7 بأسعارك وشخصيتك. جرّب 200 رسالة مجاناً فور التسجيل.">
+<meta property="og:title" content="سِرب AI · موظف مبيعات ذكي على إنستغرام — 200 رسالة مجاناً">
+<meta property="og:image" content="/img/og.png">
+<meta name="theme-color" content="#031615">
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/eco.css">
+<link rel="icon" href="/img/favicon.png">
+<script>(function(d){try{if(localStorage.getItem('sirb_lang')==='en'){d.lang='en';d.dir='ltr'}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg viewBox="80 110 420 310" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="190,236 290,132 390,236" stroke="#2dd4bf" stroke-width="40"/><polyline points="118,392 178,328 238,392" stroke="#14b8a6" stroke-width="32"/><polyline points="342,392 402,328 462,392" stroke="#99f6e4" stroke-width="32"/></g></svg>
+      <span>سِرب <span class="dot-gold">·</span> SIRB AI</span>
+    </a>
+    <nav class="nav-pills" aria-label="التنقل الرئيسي">
+      <a href="/" data-t="nav_home">الرئيسية</a>
+      <a href="/agency/" data-t="nav_agency">سِرب</a>
+      <a href="/stores/" data-t="nav_stores">متاجر سِرب</a>
+      <a href="/ai/" class="on" aria-current="page" data-t="nav_ai">سِرب AI</a>
+    </nav>
+    <div class="head-acts">
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+      <a class="btn btn-gold btn-sm" href="#dashboard" id="topDashBtn" data-t="nav_dash">ابدأ مجاناً</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + LIVE INTERACTIVE DEMO -->
+  <section class="wrap ai-hero-grid">
+    <div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
+        <span class="pill pill-gold"><i class="pill-dot"></i><span data-t="hero_free_badge">جرّب 200 رسالة مجاناً عند إنشاء حسابك</span></span>
+        <span class="pill" id="sysStatusBadge"><i class="pill-dot"></i><span id="sysStatusText">جاري فحص حالة الربط...</span></span>
+      </div>
+      <h1 style="font-size:clamp(30px,4.5vw,50px);font-weight:800;margin-bottom:14px;background:linear-gradient(135deg,#fff 15%,#ccfbf1 62%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent" data-t="hero_h1">
+        موظف مبيعات ذكي على إنستغرام — يرد 24/7 وكأنه إنت
+      </h1>
+      <p style="font-size:17.5px;color:var(--muted);margin-bottom:24px;max-width:580px" data-t="hero_p">
+        كم زبون راح لغيرك لأنك ما لحقت ترد الساعة 2 بالليل؟ سِرب AI ينربط بحسابك التجاري على إنستغرام، بيعرف منتجاتك وأسعارك وأسلوبك بالرد، وبيجاوب زبائنك بثواني.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-gold" href="#dashboard" data-t="hero_cta1">جرّب 200 رسالة مجاناً ←</a>
+        <a class="btn btn-ghost" href="#plans" data-t="hero_cta2">شوف الباقات (العادي · البرو · الماكس)</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:var(--muted);font-size:14px;font-weight:700">
+        <span>✦ <span data-t="hf1">شخصية رد مخصصة لمتجرك</span></span>
+        <span>✦ <span data-t="hf2">كتالوج منتجاتك وأسعارك</span></span>
+        <span>✦ <span data-t="hf3">ربط رسمي عبر Meta API</span></span>
+      </div>
+    </div>
+
+    <!-- Interactive DM Preview -->
+    <div class="dm-phone" aria-label="معاينة تفاعلية للرد الذكي">
+      <div class="dm-top">
+        <div class="dm-user">
+          <div class="dm-av" id="demoAv">س</div>
+          <div>
+            <strong id="demoShopName" style="display:block;font-size:15px;color:#fff">متجر ساعات سِرب</strong>
+            <small style="color:var(--mint2);font-size:12px" data-t="demo_live_lbl">معاينة تفاعلية · سِرب AI نشط الآن</small>
+          </div>
+        </div>
+        <select id="demoPreset" class="sel" style="width:auto;min-height:34px;padding:4px 10px;font-size:12.5px;border-radius:999px">
+          <option value="watches">متجر ساعات</option>
+          <option value="perfumes">متجر عطور</option>
+          <option value="cafe">مطعم وكافيه</option>
+        </select>
+      </div>
+      <div class="dm-chat" id="demoChat"></div>
+      <div class="dm-prompts" id="demoPrompts"></div>
+      <form class="dm-input-row" id="demoForm">
+        <input id="demoInput" type="text" placeholder="اكتب سؤال زبون وجرّب الرد..." autocomplete="off">
+        <button class="btn btn-mint btn-sm" type="submit" data-t="demo_send">إرسال</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec-pad">
+    <div class="wrap">
+      <div class="sec-title">
+        <span class="pill" data-t="how_k">كيف بيشتغل سِرب AI؟</span>
+        <h2 data-t="how_h">3 خطوات وموظفك الآلي بيبلش شغل</h2>
+      </div>
+      <div class="grid3">
+        <div class="panel" style="padding:24px">
+          <span class="pill pill-gold" style="margin-bottom:12px">01</span>
+          <h3 style="font-size:20px;margin-bottom:8px;color:#fff" data-t="st1_h">سجّل وابدأ بـ 200 رسالة مجاناً</h3>
+          <p style="color:var(--muted);font-size:15px" data-t="st1_p">افتح حسابك بدقيقة واحصل فوراً على 200 رسالة تجريبية مجانية، وبعدها اختار بين باقة العادي أو البرو أو الماكس.</p>
+        </div>
+        <div class="panel" style="padding:24px">
+          <span class="pill" style="margin-bottom:12px">02</span>
+          <h3 style="font-size:20px;margin-bottom:8px;color:#fff" data-t="st2_h">خصّص شخصيتك وأسعارك واربط إنستغرام</h3>
+          <p style="color:var(--muted);font-size:15px" data-t="st2_p">اختار أسلوب الرد (أردني عفوي، ودود، رسمي، بائع مقنع، أو مخصص)، أضف منتجاتك وأسعارك بالدينار، واربط حسابك التجاري.</p>
+        </div>
+        <div class="panel" style="padding:24px">
+          <span class="pill pill-gold" style="margin-bottom:12px">03</span>
+          <h3 style="font-size:20px;margin-bottom:8px;color:#fff" data-t="st3_h">الذكاء يرد على زبائنك 24/7</h3>
+          <p style="color:var(--muted);font-size:15px" data-t="st3_p">كل رسالة بتوصل لإنستغرام بتتجاوب بثواني بأسعارك وساعات دوامك، مع عدّاد واضح للرسائل المستخدمة والمتبقية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PLANS (LIVE FROM D1) -->
+  <section class="sec-pad" id="plans">
+    <div class="wrap">
+      <div class="sec-title" style="text-align:center">
+        <span class="pill pill-gold" data-t="pl_k">باقات سِرب AI الشهرية</span>
+        <h2 data-t="pl_h">اختار الباقة اللي بتناسب حجم رسائلك</h2>
+        <p data-t="pl_p">كل حساب جديد بيحصل على 200 رسالة مجاناً تلقائياً عند التسجيل — وبأي وقت بتقدر ترقّي لباقة شهرية.</p>
+      </div>
+      <div id="plansGrid" class="grid3">
+        <div class="panel" style="padding:26px;text-align:center;color:var(--muted);grid-column:1/-1">جاري تحميل الباقات...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH & SUBSCRIBER DASHBOARD -->
+  <section class="sec-pad" id="dashboard">
+    <div class="wrap">
+      <div class="sec-title">
+        <span class="pill" data-t="db_k">حسابك ولوحة التحكم</span>
+        <h2 data-t="db_h">لوحة المشتركين · سِرب AI</h2>
+      </div>
+
+      <!-- AUTH BOX (SHOWN WHEN LOGGED OUT) -->
+      <div id="authSection" class="panel" style="padding:28px;max-width:680px;margin-inline:auto">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+          <div class="dash-tabs" style="margin:0">
+            <button class="dash-tab on" id="tabReg" type="button" data-t="auth_reg_tab">حساب جديد (200 رسالة مجاناً)</button>
+            <button class="dash-tab" id="tabLog" type="button" data-t="auth_log_tab">تسجيل الدخول</button>
+          </div>
+          <span class="pill pill-gold" data-t="auth_trial_pill">🎁 200 رسالة مجانية فوراً</span>
+        </div>
+
+        <form id="registerForm" style="display:grid;gap:14px">
+          <div class="grid2">
+            <div class="field">
+              <label for="regBiz" data-t="f_biz">اسم المتجر أو المشروع</label>
+              <input class="inp" id="regBiz" required maxlength="100" placeholder="مثال: ساعات النخبة">
+            </div>
+            <div class="field">
+              <label for="regIg" data-t="f_ig">يوزر إنستغرام</label>
+              <input class="inp" id="regIg" dir="ltr" maxlength="80" placeholder="@yourstore">
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="regContact" data-t="f_contact">رقم الهاتف أو الإيميل</label>
+              <input class="inp" id="regContact" dir="ltr" required maxlength="120" placeholder="07X XXX XXXX / name@email.com">
+            </div>
+            <div class="field">
+              <label for="regPass" data-t="f_pass">كلمة السر (6 خانات فأكثر)</label>
+              <input class="inp" id="regPass" type="password" dir="ltr" required minlength="6" maxlength="100" placeholder="••••••">
+            </div>
+          </div>
+          <button class="btn btn-gold btn-block" type="submit" id="regBtn" data-t="reg_submit">افتح حسابي وابدأ بـ 200 رسالة مجاناً 🚀</button>
+          <p class="msg" id="regMsg" role="status"></p>
+        </form>
+
+        <form id="loginForm" style="display:grid;gap:14px" hidden>
+          <div class="grid2">
+            <div class="field">
+              <label for="logContact" data-t="f_contact">رقم الهاتف أو الإيميل</label>
+              <input class="inp" id="logContact" dir="ltr" required placeholder="07X XXX XXXX / name@email.com">
+            </div>
+            <div class="field">
+              <label for="logPass" data-t="f_pass2">كلمة السر</label>
+              <input class="inp" id="logPass" type="password" dir="ltr" required placeholder="••••••">
+            </div>
+          </div>
+          <button class="btn btn-mint btn-block" type="submit" id="logBtn" data-t="log_submit">تسجيل الدخول</button>
+          <p class="msg" id="logMsg" role="status"></p>
+        </form>
+      </div>
+
+      <!-- LOGGED-IN DASHBOARD -->
+      <div id="dashSection" hidden>
+        <!-- Summary + Quota Bar -->
+        <div class="panel" style="padding:24px;margin-bottom:20px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px">
+                <h3 id="dBizName" style="font-size:22px;color:#fff"></h3>
+                <span id="dPlanBadge" class="pill pill-gold"></span>
+                <span id="dStatusBadge" class="st-badge st-active"></span>
+              </div>
+              <p id="dSubMeta" style="color:var(--muted);font-size:14px"></p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" data-t="logout">تسجيل خروج</button>
+          </div>
+
+          <div style="display:grid;gap:8px">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700">
+              <span data-t="quota_lbl">رصيد الرسائل الذكية (المستخدمة / المتبقية)</span>
+              <span id="dQuotaNumbers" style="color:var(--mint2)">0 / 200</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="dQuotaBar" style="width:0%"></div></div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)">
+              <span id="dQuotaRemaining"></span>
+              <span id="dSystemHint"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Sub-Navigation -->
+        <div class="dash-tabs" id="dashNav">
+          <button class="dash-tab on" data-panel="pTone" type="button" data-t="dt_tone">🎭 شخصية البوت والإعدادات</button>
+          <button class="dash-tab" data-panel="pCatalog" type="button" data-t="dt_cat">🛍️ منتجاتك وأسعارك</button>
+          <button class="dash-tab" data-panel="pTest" type="button" data-t="dt_test">💬 جرّب البوت</button>
+          <button class="dash-tab" data-panel="pUpgrade" type="button" data-t="dt_up">⚡ الترقية والاشتراك</button>
+        </div>
+
+        <!-- PANEL 1: Bot Personality + Hours + IG Connection -->
+        <div class="panel dash-pane" id="pTone" style="padding:24px">
+          <form id="settingsForm" style="display:grid;gap:18px">
+            <div>
+              <h3 style="font-size:18px;margin-bottom:6px;color:#fff" data-t="tone_h">شخصية وأسلوب رد البوت</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px" data-t="tone_p">اختار كيف بدك الذكاء يحكي مع زبائنك على إنستغرام:</p>
+              <div class="tone-grid" id="toneGrid">
+                <button type="button" class="tone-opt on" data-tone="friendly"><b>متفاهم وودود</b><span>لطيف، واضح، ومرحّب</span></button>
+                <button type="button" class="tone-opt" data-tone="jordanian"><b>أردني عفوي</b><span>لهجة أردنية قريبة ولطيفة</span></button>
+                <button type="button" class="tone-opt" data-tone="formal"><b>رسمي واحترافي</b><span>أسلوب راقٍ للعلامات الفخمة</span></button>
+                <button type="button" class="tone-opt" data-tone="sales"><b>بائع مقنع</b><span>يركز عالعروض وإغلاق الطلب</span></button>
+                <button type="button" class="tone-opt" data-tone="custom"><b>مخصص</b><span>حسب تعليماتك بالأسفل فقط</span></button>
+              </div>
+              <input type="hidden" id="setTone" value="friendly">
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="setBiz">اسم المتجر</label>
+                <input class="inp" id="setBiz" maxlength="100">
+              </div>
+              <div class="field">
+                <label for="setIg">حساب إنستغرام</label>
+                <input class="inp" id="setIg" dir="ltr" maxlength="80" placeholder="@yourstore">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="setPrompt">تعليمات مخصصة للبوت (اختياري)</label>
+              <textarea class="txt" id="setPrompt" maxlength="3000" placeholder="مثال: دائماً اسأل الزبون عن المدينة واللون المفضل، ولا تعطي خصم أكثر من 10%..."></textarea>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="setHours">ساعات الدوام والموقع</label>
+                <input class="inp" id="setHours" maxlength="400" placeholder="يومياً من 10 صباحاً حتى 10 مساءً · عمّان">
+              </div>
+              <div class="field">
+                <label for="setPricing">ملاحظات التوصيل والدفع</label>
+                <input class="inp" id="setPricing" maxlength="3000" placeholder="توصيل عمّان 2 د.أ، باقي المحافظات 3 د.أ · الدفع عند الاستلام أو CliQ">
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--line);padding-top:16px">
+              <h4 style="font-size:16px;color:var(--mint2);margin-bottom:6px">ربط حساب إنستغرام التجاري (Meta Graph API)</h4>
+              <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px" id="igConnectNote"></p>
+              <div class="grid2">
+                <div class="field">
+                  <label for="setPageId">Instagram Business Account ID</label>
+                  <input class="inp" id="setPageId" dir="ltr" maxlength="100" placeholder="17841400000000000">
+                </div>
+                <div class="field">
+                  <label for="setToken">Meta Access Token <span id="tokenSavedHint" style="color:var(--mint2);font-weight:700"></span></label>
+                  <input class="inp" id="setToken" type="password" dir="ltr" maxlength="600" placeholder="اتركه فاضي إذا ما بدك تغيّره">
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+              <button class="btn btn-mint" type="submit" id="saveSettingsBtn">حفظ الإعدادات ✓</button>
+              <span class="msg" id="settingsMsg" style="margin:0"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- PANEL 2: User Products & Prices Catalog -->
+        <div class="panel dash-pane" id="pCatalog" style="padding:24px" hidden>
+          <h3 style="font-size:19px;margin-bottom:6px;color:#fff">كتالوج منتجاتك وأسعارك</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px">أضف منتجاتك أو خدماتك مع أسعارها بالدينار والتفاصيل — البوت بيقرأها تلقائياً عند الرد على زبائنك في إنستغرام وفي تجربة المحادثة.</p>
+
+          <form id="prodForm" style="display:grid;gap:12px;padding:16px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:20px">
+            <input type="hidden" id="editProdId" value="">
+            <div class="grid2">
+              <div class="field">
+                <label for="pName">اسم المنتج أو الخدمة</label>
+                <input class="inp" id="pName" required maxlength="120" placeholder="مثال: ساعة كرونوغراف ستيل أسود">
+              </div>
+              <div class="field">
+                <label for="pPrice">السعر (دينار أردني JOD)</label>
+                <input class="inp" id="pPrice" type="number" step="0.5" min="0" required dir="ltr" placeholder="45">
+              </div>
+            </div>
+            <div class="field">
+              <label for="pDetails">تفاصيل إضافية (اختياري: مقاسات، ألوان، كفالة، توصيل)</label>
+              <input class="inp" id="pDetails" maxlength="400" placeholder="مقاومة للماء مع علبة فاخرة وكفالة سنة">
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <button class="btn btn-gold btn-sm" type="submit" id="pSaveBtn">+ إضافة منتج للبوت</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="pCancelEdit" hidden>إلغاء التعديل</button>
+              <span class="msg" id="prodMsg" style="margin:0"></span>
+            </div>
+          </form>
+
+          <div id="userProdList" style="display:grid;gap:10px"></div>
+        </div>
+
+        <!-- PANEL 3: Test Your Configured Bot -->
+        <div class="panel dash-pane" id="pTest" style="padding:24px" hidden>
+          <h3 style="font-size:19px;margin-bottom:6px;color:#fff">جرّب بوت متجرك الآن</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:14px">اكتب أي رسالة كأنك زبون على إنستغرام وشوف كيف بيرد البوت باستخدام شخصيتك وكتالوج منتجاتك المحفوظ.</p>
+          <div class="dm-chat" id="testChat" style="min-height:200px;max-height:320px;padding:14px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--line);margin-bottom:12px"></div>
+          <form id="testForm" style="display:flex;gap:10px;flex-wrap:wrap">
+            <input class="inp" id="testInput" style="flex:1;min-width:200px" placeholder="مثال: كم سعر المنتجات وعندكم توصيل؟" required>
+            <button class="btn btn-mint" type="submit" id="testSendBtn">جرّب الرد ⚡</button>
+          </form>
+          <p class="msg" id="testModeNote" style="color:var(--muted);font-size:13px"></p>
+        </div>
+
+        <!-- PANEL 4: Subscription Upgrade & Orders -->
+        <div class="panel dash-pane" id="pUpgrade" style="padding:24px" hidden>
+          <h3 style="font-size:19px;margin-bottom:6px;color:#fff">ترقية الباقة (العادي · البرو · الماكس)</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px">اختار الباقة اللي بدك إياها وطريقة الدفع — رح يتسجّل طلبك فوراً وتقدر تأكده بضغطة زر على واتساب مع خالد لتفعيل الرصيد الكامل.</p>
+
+          <form id="orderForm" style="display:grid;gap:14px;max-width:560px">
+            <div class="grid2">
+              <div class="field">
+                <label for="ordPlan">اختر الباقة</label>
+                <select class="sel" id="ordPlan"></select>
+              </div>
+              <div class="field">
+                <label for="ordPay">طريقة الدفع المفضلة</label>
+                <select class="sel" id="ordPay">
+                  <option value="cliq">كليك (CliQ)</option>
+                  <option value="bank">تحويل بنكي</option>
+                  <option value="whatsapp">تنسيق عبر واتساب / كاش</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ordNote">ملاحظة إضافية (اختياري)</label>
+              <input class="inp" id="ordNote" maxlength="400" placeholder="أي تفاصيل حابب تذكرها...">
+            </div>
+            <button class="btn btn-gold" type="submit" id="ordBtn">إرسال طلب الاشتراك ✓</button>
+            <p class="msg" id="ordMsg"></p>
+          </form>
+
+          <div id="ordWaBox" class="panel" style="padding:16px;margin-top:14px;border-color:var(--line-gold)" hidden>
+            <p style="margin-bottom:10px;color:#fff;font-weight:700">تم تسجيل طلبك بنجاح! 🎉 أكّد الدفع وتفعيل الباقة مباشرة عبر واتساب:</p>
+            <a id="ordWaLink" class="btn btn-mint btn-sm" target="_blank" rel="noopener">تأكيد الاشتراك عبر واتساب 💬</a>
+          </div>
+
+          <div style="margin-top:24px">
+            <h4 style="font-size:16px;color:var(--mint2);margin-bottom:10px">سجل طلباتك</h4>
+            <div id="userOrdersList" style="display:grid;gap:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>سِرب · SIRB AI</span>
+    <nav class="foot-links">
+      <a href="/terms">شروط الخدمة</a>
+      <a href="/privacy">سياسة الخصوصية</a>
+      <a href="/cookies">سياسة الكوكيز</a>
+    </nav>
+    <span>عمّان، الأردن</span>
+  </div>
+</footer>
+
+<script src="/ai/ai.js" defer></script>
+</body>
+</html>

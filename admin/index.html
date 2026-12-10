@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة · سِرب</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#031a19">
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/admin/admin.css">
+<link rel="icon" href="/img/favicon.png">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/" target="_blank" rel="noopener">
+      <svg viewBox="80 110 420 310" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="190,236 290,132 390,236" stroke="#2dd4bf" stroke-width="40"/><polyline points="118,392 178,328 238,392" stroke="#14b8a6" stroke-width="32"/><polyline points="342,392 402,328 462,392" stroke="#99f6e4" stroke-width="32"/></g></svg>
+      <span>سِرب · لوحة الإدارة</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a class="btn ghost sm" href="/" target="_blank" rel="noopener">الموقع ↗</a>
+      <button class="btn ghost sm hide" id="logout" type="button">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LOGIN -->
+  <section class="card login hide" id="loginBox">
+    <h1>لوحة إدارة سِرب 🔒</h1>
+    <p class="muted">خاصة بشركاء سِرب (الطلبات · متاجر سِرب · سِرب AI).</p>
+    <form id="loginForm">
+      <label for="pw">كلمة السر</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit" id="loginBtn">دخول</button>
+      <p class="msg bad" id="loginMsg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- MAIN ADMIN PANEL -->
+  <section id="panel" class="hide">
+    <div class="main-tabs" role="tablist" id="mainTabs">
+      <button class="mtab on" data-tab="tabRequests" type="button">📩 الطلبات <b id="badgeReq">0</b></button>
+      <button class="mtab" data-tab="tabStores" type="button">🛍️ متاجر سِرب <b id="badgeStores">0</b></button>
+      <button class="mtab" data-tab="tabAi" type="button">🤖 سِرب AI <b id="badgeAiOrders">0</b></button>
+    </div>
+
+    <!-- ==================== TAB 1: AGENCY REQUESTS ==================== -->
+    <div class="tab-pane" id="tabRequests">
+      <div class="head">
+        <div><h1>طلبات الوكالة</h1><p class="muted" id="summary"></p></div>
+        <button class="btn ghost sm" id="refresh" type="button">تحديث ↻</button>
+      </div>
+      <div class="filters" role="tablist" id="reqFilters">
+        <button class="f on" data-f="all" type="button">الكل <b id="nAll">0</b></button>
+        <button class="f" data-f="open" type="button">لسا ما خلصت <b id="nOpen">0</b></button>
+        <button class="f" data-f="audit" type="button">تحليل حساب <b id="nAudit">0</b></button>
+        <button class="f" data-f="project" type="button">طلب مشروع <b id="nProject">0</b></button>
+      </div>
+      <div id="list" class="list"></div>
+      <p class="empty hide" id="empty">ما في طلبات لسا. أول ما حدا يعبّي فورم بالموقع، بيطلع هون.</p>
+    </div>
+
+    <!-- ==================== TAB 2: SIRB STORES ==================== -->
+    <div class="tab-pane hide" id="tabStores">
+      <div class="head">
+        <div>
+          <h1>إدارة متاجر سِرب</h1>
+          <p class="muted">أضف متاجر مدمجة جاهزة للشغل فوراً على <code dir="ltr">/store/&lt;slug&gt;</code> أو اربط متاجر خارجية.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn ghost sm" href="/stores/" target="_blank" rel="noopener">معاينة /stores ↗</a>
+          <button class="btn sm" id="newStoreToggle" type="button">+ إضافة متجر جديد</button>
+        </div>
+      </div>
+
+      <!-- Add / Edit Store Form -->
+      <div class="card hide" id="storeFormCard" style="margin-bottom:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 id="storeFormTitle" style="margin:0;font-size:19px">إضافة متجر جديد</h2>
+          <button class="btn ghost sm" id="cancelStoreForm" type="button">إغلاق</button>
+        </div>
+        <form id="storeForm" class="form-grid">
+          <input type="hidden" id="sfId" value="">
+          <div class="g2">
+            <div class="fld"><label for="sfNameAr">اسم المتجر (عربي) *</label><input id="sfNameAr" required placeholder="مثال: ساعات سِرب"></div>
+            <div class="fld"><label for="sfNameEn">اسم المتجر (إنجليزي)</label><input id="sfNameEn" dir="ltr" placeholder="SIRB Watches"></div>
+          </div>
+          <div class="g3">
+            <div class="fld"><label for="sfSlug">الرابط المختصر (Slug) *</label><input id="sfSlug" dir="ltr" required placeholder="sirb-watches"></div>
+            <div class="fld">
+              <label for="sfCat">التصنيف</label>
+              <select id="sfCat">
+                <option value="watches">ساعات</option>
+                <option value="perfumes">عطور</option>
+                <option value="fashion">أزياء</option>
+                <option value="electronics">إلكترونيات</option>
+                <option value="other">أخرى</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="sfType">نوع المتجر</label>
+              <select id="sfType">
+                <option value="builtin">متجر مدمج على سِرب (/store/slug)</option>
+                <option value="external">رابط متجر خارجي</option>
+              </select>
+            </div>
+          </div>
+          <div class="fld hide" id="sfExtWrap">
+            <label for="sfExtUrl">الرابط الخارجي للمتجر *</label>
+            <input id="sfExtUrl" dir="ltr" placeholder="https://yourstore.com">
+          </div>
+          <div class="g2">
+            <div class="fld"><label for="sfDescAr">وصف قصير (عربي)</label><input id="sfDescAr" placeholder="تشكيلة ساعات مختارة بتوصيل سريع في الأردن"></div>
+            <div class="fld"><label for="sfBadge">شارة اختيارية (مثال: جديد / الأكثر مبيعاً)</label><input id="sfBadge" placeholder="جديد"></div>
+          </div>
+          <div class="g3">
+            <div class="fld"><label for="sfWa">رقم واتساب الطلبات</label><input id="sfWa" dir="ltr" placeholder="962789608250"></div>
+            <div class="fld"><label for="sfLogo">رابط صورة اللوغو (اختياري)</label><input id="sfLogo" dir="ltr" placeholder="https://..."></div>
+            <div class="fld"><label for="sfCover">رابط صورة الغلاف (اختياري)</label><input id="sfCover" dir="ltr" placeholder="https://..."></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <label class="chk"><input type="checkbox" id="sfActive" checked> ظاهر ومفعّل للزوار</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="msg" id="sfMsg"></span>
+              <button class="btn" type="submit" id="sfSaveBtn">حفظ المتجر ✓</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Store List -->
+      <div id="storesList" class="list"></div>
+      <p class="empty hide" id="storesEmpty">لسا ما أضفت متاجر. اضغط «+ إضافة متجر جديد» وبيشتغل فوراً.</p>
+
+      <!-- Products Manager for Selected Built-in Store -->
+      <div class="card hide" id="prodMgrCard" style="margin-top:20px;border:2px solid var(--teal)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div>
+            <h2 id="prodMgrTitle" style="margin:0;font-size:19px">منتجات المتجر</h2>
+            <p class="muted" id="prodMgrSub"></p>
+          </div>
+          <button class="btn ghost sm" id="closeProdMgr" type="button">إغلاق</button>
+        </div>
+        <form id="prodAddForm" class="form-grid" style="background:#f8fafc;padding:14px;border-radius:14px;margin-bottom:16px">
+          <div class="g3">
+            <div class="fld"><label for="pfName">اسم المنتج *</label><input id="pfName" required placeholder="ساعة كرونوغراف سوداء"></div>
+            <div class="fld"><label for="pfPrice">السعر (د.أ) *</label><input id="pfPrice" type="number" step="0.5" min="0" required dir="ltr" placeholder="45"></div>
+            <div class="fld"><label for="pfImg">رابط الصورة (اختياري)</label><input id="pfImg" dir="ltr" placeholder="https://..."></div>
+          </div>
+          <div class="fld"><label for="pfDesc">وصف المنتج (اختياري)</label><input id="pfDesc" placeholder="كفالة سنة مع علبة فاخرة"></div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn sm" type="submit" id="pfAddBtn">+ إضافة منتج</button>
+            <span class="msg" id="pfMsg"></span>
+          </div>
+        </form>
+        <div id="storeProdsList" class="list" style="padding-bottom:0"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: SIRB AI ==================== -->
+    <div class="tab-pane hide" id="tabAi">
+      <div class="head">
+        <div>
+          <h1>إدارة سِرب AI</h1>
+          <p class="muted">عدّل أسعار وحدود الباقات، فعّل طلبات المشتركين بضغطة زر، واضبط Meta Webhook ومفتاح الذكاء الاصطناعي.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn ghost sm" href="/ai/" target="_blank" rel="noopener">معاينة /ai ↗</a>
+          <button class="btn ghost sm" id="refreshAi" type="button">تحديث ↻</button>
+        </div>
+      </div>
+
+      <!-- 1. Editable Plans -->
+      <div class="card" style="margin-bottom:18px">
+        <h2 style="margin:0 0 4px;font-size:18px">1. باقات الاشتراك (الأسعار والرسائل قابلة للتعديل بأي وقت)</h2>
+        <p class="muted" style="margin-bottom:14px">أي تعديل هون بيتحدث فوراً في صفحة <code dir="ltr">/ai/</code>. تذكير: كل حساب جديد بيحصل تلقائياً على 200 رسالة تجريبية مجاناً.</p>
+        <div id="aiPlansGrid" class="g3"></div>
+      </div>
+
+      <!-- 2. Pending & Recent Orders -->
+      <div class="card" style="margin-bottom:18px">
+        <h2 style="margin:0 0 12px;font-size:18px">2. طلبات الاشتراك والترقية</h2>
+        <div id="aiOrdersList" class="list" style="padding-bottom:0"></div>
+        <p class="empty hide" id="aiOrdersEmpty" style="padding:20px">ما في طلبات اشتراك حالياً.</p>
+      </div>
+
+      <!-- 3. Registered Users & Usage -->
+      <div class="card" style="margin-bottom:18px">
+        <h2 style="margin:0 0 12px;font-size:18px">3. المشتركون واستهلاك الرسائل</h2>
+        <div id="aiUsersList" class="list" style="padding-bottom:0"></div>
+        <p class="empty hide" id="aiUsersEmpty" style="padding:20px">ما في مستخدمين مسجّلين على سِرب AI بعد.</p>
+      </div>
+
+      <!-- 4. Global Meta Webhook & AI API Config -->
+      <div class="card" style="margin-bottom:40px">
+        <h2 style="margin:0 0 6px;font-size:18px">4. إعدادات Meta Instagram Webhook ومفتاح الذكاء الاصطناعي</h2>
+        <p class="muted" style="margin-bottom:14px">المفاتيح بتتخزن بشكل آمن في قاعدة البيانات وما بتنبعث نصياً أبداً للواجهة.</p>
+
+        <div class="webhook-box">
+          <div>
+            <small class="muted">رابط Webhook الجاهز للنسخ في Meta Developer Console:</small>
+            <code id="webhookUrl" dir="ltr">https://sirb-digital.sites.tab.bot/api/ig/webhook</code>
+          </div>
+          <button class="btn ghost sm" id="copyWebhookBtn" type="button">نسخ الرابط</button>
+        </div>
+
+        <form id="aiConfigForm" class="form-grid" style="margin-top:14px">
+          <div class="g2">
+            <div class="fld">
+              <label for="cfgVerify">Meta Verify Token <span id="cfgVerifyHint" class="hint-tag"></span></label>
+              <input id="cfgVerify" type="password" dir="ltr" placeholder="أدخل رمز تحقق عشوائي (نفسه اللي بتحطه في Meta)">
+            </div>
+            <div class="fld">
+              <label for="cfgApiKey">AI API Key (OpenAI / Gemini) <span id="cfgKeyHint" class="hint-tag"></span></label>
+              <input id="cfgApiKey" type="password" dir="ltr" placeholder="sk-... (اتركه فاضي إذا ما بدك تغيّره)">
+            </div>
+          </div>
+          <div class="g2">
+            <div class="fld">
+              <label for="cfgEndpoint">AI Chat Completions Endpoint</label>
+              <input id="cfgEndpoint" dir="ltr" placeholder="https://api.openai.com/v1/chat/completions">
+            </div>
+            <div class="fld">
+              <label for="cfgModel">AI Model</label>
+              <input id="cfgModel" dir="ltr" placeholder="gpt-4o-mini">
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <button class="btn" type="submit" id="saveCfgBtn">حفظ إعدادات الربط ✓</button>
+            <span class="msg" id="cfgMsg"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

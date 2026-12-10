@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متاجر سِرب · SIRB Stores</title>
+<meta name="description" content="تصفح متاجر سِرب المنوّعة — ساعات، عطور، أزياء، إلكترونيات والمزيد بتجربة طلب سريعة عبر واتساب.">
+<meta property="og:title" content="متاجر سِرب · SIRB Stores">
+<meta property="og:image" content="/img/og.png">
+<meta name="theme-color" content="#031615">
+<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/eco.css">
+<link rel="icon" href="/img/favicon.png">
+<script>(function(d){try{if(localStorage.getItem('sirb_lang')==='en'){d.lang='en';d.dir='ltr'}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg viewBox="80 110 420 310" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="190,236 290,132 390,236" stroke="#2dd4bf" stroke-width="40"/><polyline points="118,392 178,328 238,392" stroke="#14b8a6" stroke-width="32"/><polyline points="342,392 402,328 462,392" stroke="#99f6e4" stroke-width="32"/></g></svg>
+      <span>سِرب <span class="dot-gold">·</span> SIRB Digital</span>
+    </a>
+    <nav class="nav-pills" aria-label="التنقل الرئيسي">
+      <a href="/" data-t="nav_home">الرئيسية</a>
+      <a href="/agency/" data-t="nav_agency">سِرب</a>
+      <a href="/stores/" class="on" aria-current="page" data-t="nav_stores">متاجر سِرب</a>
+      <a href="/ai/" data-t="nav_ai">سِرب AI</a>
+    </nav>
+    <div class="head-acts">
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="pill"><i class="pill-dot"></i><span data-t="eyebrow">متاجر سِرب المختارة</span></span>
+      <h1 data-t="h1">متاجر سِرب</h1>
+      <p class="lead" data-t="lead">مجموعة متاجر منوّعة تحت مظلة سِرب — تصفح حسب التصنيف، اختار منتجاتك، واطلب مباشرة عبر واتساب بدون تعقيد.</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:26px">
+        <div class="chips-bar" id="catBar" role="tablist">
+          <button class="chip-btn on" data-cat="all" type="button" data-t="cat_all">الكل</button>
+          <button class="chip-btn" data-cat="watches" type="button" data-t="cat_watches">ساعات</button>
+          <button class="chip-btn" data-cat="perfumes" type="button" data-t="cat_perfumes">عطور</button>
+          <button class="chip-btn" data-cat="fashion" type="button" data-t="cat_fashion">أزياء</button>
+          <button class="chip-btn" data-cat="electronics" type="button" data-t="cat_electronics">إلكترونيات</button>
+          <button class="chip-btn" data-cat="other" type="button" data-t="cat_other">أخرى</button>
+        </div>
+        <div style="min-width:230px;flex:0 1 280px">
+          <input class="inp" id="searchInp" type="search" placeholder="ابحث عن متجر..." data-ph="search_ph" style="min-height:42px">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-pad" style="padding-top:8px">
+    <div class="wrap">
+      <div id="loading" style="text-align:center;padding:36px;color:var(--muted)" data-t="loading">جاري تحميل المتاجر...</div>
+      <div id="storeGrid" class="store-grid" hidden></div>
+
+      <div id="emptyState" class="empty-box" hidden>
+        <div class="empty-ic" aria-hidden="true">🛍️</div>
+        <h2 data-t="empty_h">متاجر سِرب قريباً</h2>
+        <p data-t="empty_p">متاجر سِرب قريباً — أول متجر بالطريق، أو أضف متجرك الأول من لوحة الإدارة.</p>
+        <div class="chips-bar" style="justify-content:center;margin-bottom:22px">
+          <span class="pill" data-t="cat_watches">ساعات</span>
+          <span class="pill pill-gold" data-t="cat_perfumes">عطور</span>
+          <span class="pill" data-t="cat_fashion">أزياء</span>
+          <span class="pill pill-gold" data-t="cat_electronics">إلكترونيات</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+          <a class="btn btn-mint" href="https://wa.me/962789608250?text=%D9%87%D9%84%D8%A7%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%AA%D8%A7%D8%AC%D8%B1%20%D8%B3%D9%90%D8%B1%D8%A8" target="_blank" rel="noopener" data-t="empty_wa">احكي معنا على واتساب</a>
+          <a class="btn btn-ghost" href="/agency/" data-t="empty_ag">تعرّف على وكالة سِرب</a>
+        </div>
+      </div>
+
+      <div id="noMatchState" class="empty-box" hidden>
+        <h2 data-t="nomatch_h">ما في متاجر بهالتصنيف حالياً</h2>
+        <p data-t="nomatch_p">جرّب اختار «الكل» أو ابحث بكلمة ثانية.</p>
+        <button class="btn btn-ghost" id="resetFilterBtn" type="button" data-t="reset_btn">عرض الكل</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>سِرب · SIRB Digital</span>
+    <nav class="foot-links">
+      <a href="/terms" data-t="f_terms">شروط الخدمة</a>
+      <a href="/privacy" data-t="f_priv">سياسة الخصوصية</a>
+      <a href="/cookies" data-t="f_cook">سياسة الكوكيز</a>
+    </nav>
+    <span data-t="f_loc">عمّان، الأردن</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const EN = {
+    doc_title: "SIRB Stores · Curated Online Stores",
+    nav_home: "Home", nav_agency: "SIRB", nav_stores: "SIRB Stores", nav_ai: "SIRB AI",
+    eyebrow: "Curated by SIRB Digital", h1: "SIRB Stores",
+    lead: "Explore curated online stores under SIRB — filter by category, pick your items, and order directly via WhatsApp.",
+    cat_all: "All", cat_watches: "Watches", cat_perfumes: "Perfumes", cat_fashion: "Fashion", cat_electronics: "Electronics", cat_other: "Other",
+    search_ph: "Search stores...", loading: "Loading stores...",
+    empty_h: "SIRB Stores Coming Soon",
+    empty_p: "Our first SIRB store is on the way — or add your first store anytime from the Admin panel.",
+    empty_wa: "Chat on WhatsApp", empty_ag: "Visit SIRB Agency",
+    nomatch_h: "No stores in this category yet", nomatch_p: "Try switching back to All or searching another term.", reset_btn: "Show All",
+    f_terms: "Terms", f_priv: "Privacy", f_cook: "Cookies", f_loc: "Amman, Jordan"
+  };
+  const CAT_AR = { watches: "ساعات", perfumes: "عطور", fashion: "أزياء", electronics: "إلكترونيات", other: "أخرى" };
+  const CAT_EN = { watches: "Watches", perfumes: "Perfumes", fashion: "Fashion", electronics: "Electronics", other: "Other" };
+  const AR = {};
+  document.querySelectorAll('[data-t]').forEach(el => { AR[el.dataset.t] = el.textContent; });
+  const arTitle = document.title;
+  const doc = document.documentElement;
+  const langBtn = document.getElementById('langBtn');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  let stores = [], activeCat = 'all', q = '';
+
+  function isEn() { return doc.lang === 'en'; }
+  function applyLang(l, save) {
+    const en = l === 'en';
+    doc.lang = en ? 'en' : 'ar';
+    doc.dir = en ? 'ltr' : 'rtl';
+    document.title = en ? EN.doc_title : arTitle;
+    langBtn.textContent = en ? 'AR' : 'EN';
+    document.querySelectorAll('[data-t]').forEach(el => {
+      const k = el.dataset.t;
+      el.textContent = en && EN[k] ? EN[k] : AR[k];
+    });
+    const si = document.getElementById('searchInp');
+    si.placeholder = en ? EN.search_ph : 'ابحث عن متجر...';
+    if (save) { try { localStorage.setItem('sirb_lang', en ? 'en' : 'ar'); } catch(e){} }
+    render();
+  }
+
+  function render() {
+    const grid = document.getElementById('storeGrid');
+    const empty = document.getElementById('emptyState');
+    const noMatch = document.getElementById('noMatchState');
+    if (!stores.length) {
+      grid.hidden = true; noMatch.hidden = true; empty.hidden = false; return;
+    }
+    empty.hidden = true;
+    const ql = q.trim().toLowerCase();
+    const list = stores.filter(s => {
+      if (activeCat !== 'all' && s.category !== activeCat) return false;
+      if (ql) {
+        const hay = `${s.name_ar} ${s.name_en} ${s.description_ar} ${s.description_en}`.toLowerCase();
+        if (!hay.includes(ql)) return false;
+      }
+      return true;
+    });
+    if (!list.length) {
+      grid.hidden = true; noMatch.hidden = false; return;
+    }
+    noMatch.hidden = true; grid.hidden = false;
+    const en = isEn();
+    grid.innerHTML = list.map(s => {
+      const name = en && s.name_en ? s.name_en : s.name_ar;
+      const desc = en && s.description_en ? s.description_en : (s.description_ar || (en ? 'Curated SIRB specialty store.' : 'متجر متخصص ضمن منظومة سِرب.'));
+      const catLabel = (en ? CAT_EN[s.category] : CAT_AR[s.category]) || s.category;
+      const isExt = s.store_type === 'external' && s.external_url;
+      const href = isExt ? s.external_url : ('/store/' + encodeURIComponent(s.slug));
+      const attrs = isExt ? ' target="_blank" rel="noopener"' : '';
+      const cta = isExt ? (en ? 'Open Store ↗' : 'افتح المتجر ↗') : (en ? 'Shop Now →' : 'تصفّح المنتجات ←');
+      const countTxt = !isExt ? (en ? `${s.product_count || 0} items` : `${s.product_count || 0} منتج`) : (en ? 'External Store' : 'متجر خارجي');
+      const mono = (name || 'س').trim().charAt(0);
+      return `<a class="store-card" href="${esc(href)}"${attrs}>
+        <div class="store-cover">
+          ${s.cover_url ? `<img class="cover-img" src="${esc(s.cover_url)}" alt="${esc(name)}" loading="lazy">` : `<div class="store-mono">${esc(mono)}</div>`}
+          ${s.logo_url ? `<div class="store-logo-badge"><img src="${esc(s.logo_url)}" alt=""></div>` : ''}
+          <span class="store-cat-pill">${esc(s.badge_ar || catLabel)}</span>
+        </div>
+        <div class="store-body">
+          <h3>${esc(name)}</h3>
+          <p>${esc(desc)}</p>
+          <div class="store-foot">
+            <span style="color:var(--muted);font-weight:600">${esc(catLabel)} · ${esc(countTxt)}</span>
+            <span>${esc(cta)}</span>
+          </div>
+        </div>
+      </a>`;
+    }).join('');
+  }
+
+  document.getElementById('catBar').addEventListener('click', e => {
+    const b = e.target.closest('.chip-btn'); if (!b) return;
+    activeCat = b.dataset.cat;
+    document.querySelectorAll('#catBar .chip-btn').forEach(x => x.classList.toggle('on', x === b));
+    render();
+  });
+  document.getElementById('searchInp').addEventListener('input', e => { q = e.target.value; render(); });
+  document.getElementById('resetFilterBtn').addEventListener('click', () => {
+    activeCat = 'all'; q = ''; document.getElementById('searchInp').value = '';
+    document.querySelectorAll('#catBar .chip-btn').forEach(x => x.classList.toggle('on', x.dataset.cat === 'all'));
+    render();
+  });
+  langBtn.addEventListener('click', () => applyLang(isEn() ? 'ar' : 'en', true));
+
+  fetch('/api/stores').then(r => r.json()).then(j => {
+    document.getElementById('loading').hidden = true;
+    stores = (j && j.stores) || [];
+    if (isEn()) applyLang('en', false); else render();
+  }).catch(() => {
+    document.getElementById('loading').hidden = true;
+    stores = [];
+    render();
+  });
+})();
+</script>
+</body>
+</html>
